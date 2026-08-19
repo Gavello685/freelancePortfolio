@@ -1,0 +1,38 @@
+---
+title: Scope Builder
+slug: scope-builder
+summary: A statement-of-work builder with curated exclusions and a professional PDF export.
+stack:
+  - React
+  - TypeScript
+  - react-pdf
+liveUrl: /labs/scope
+sourceUrl: https://github.com/Gavello685/freelancePortfolio
+featured: true
+shipped: "2026-08-19"
+order: 3
+ogTitle: Scope Builder
+---
+
+## The problem
+
+Freelancers lose money in the gap between "sure, I can do that" and a written list of what is not included. Clients lose money the same way: they thought photos, copy, and two extra revision rounds were implied. Google Docs templates exist. They are blank, ugly, and they do not know which clauses actually matter.
+
+## What I built
+
+A tool on this site. You pick a project type, toggle deliverables, set a timeline and payment terms, and keep or drop a list of exclusions I would actually send. The preview updates as you type. Export is a typeset PDF with a signature block, not a screenshot of the page. The draft recovers from sessionStorage if you refresh.
+
+## Key technical decisions
+
+- **Chose a fully client-side app over saving drafts on a server** because this site has a $0 runtime budget, and a statement of work does not need an account.
+- **Chose a curated exclusion list over a blank textarea** because the exclusions are the product. Revision caps, content supply, third-party costs, and a 14-day support window are where real jobs go to die.
+- **Chose @react-pdf/renderer over html2canvas or jsPDF** because page breaks, widows, and a signature block have to be real document layout, not a bitmap of a div.
+- **Chose a live HTML preview beside the form over embedding the PDF iframe** because the PDF library is heavy. The preview has to update as they type without rebuilding a PDF on every keystroke.
+
+## What I'd change
+
+The preview is an HTML cousin of the PDF, not the PDF itself. They can drift. If I were doing a second pass, I would debounce a real PDF preview into an iframe for the final minute of editing, and keep the HTML preview for the fast path. I did not ship that, because a slow preview would make the demo feel broken.
+
+## Outcome
+
+Shipped 19 Aug 2026 as a live lab on this site. The proof is the PDF: generate one.

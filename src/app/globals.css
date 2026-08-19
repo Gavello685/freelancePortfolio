@@ -92,6 +92,13 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-summary {
-  list-style: none;
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  font-size: 1rem;
 }
