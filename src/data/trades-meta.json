@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-08-19T20:19:04.921Z",
+  "rowCount": 22492,
+  "sources": [
+    "kadoa-org/congress-trading-monitor (recent, both chambers)",
+    "sourcesync/capitol-gains house PTRs (historical House)",
+    "senate-stock-watcher (historical Senate eFD PTRs)"
+  ],
+  "warnings": [],
+  "dateMin": "2012-06-14",
+  "dateMax": "2026-08-07",
+  "note": "Disclosures report value ranges, not exact amounts. Reporting often lags the trade. This is a compilation of public STOCK Act filings, not an accusation of wrongdoing."
+}
