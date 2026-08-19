@@ -1,0 +1,38 @@
+---
+title: Congressional Trade Tracker
+slug: congressional-trade-tracker
+summary: A neutral, filterable explorer for public STOCK Act congressional trade disclosures.
+stack:
+  - TypeScript
+  - build-time ingest
+  - tanstack-virtual
+liveUrl: /labs/trades
+sourceUrl: https://github.com/Gavello685/freelancePortfolio
+featured: true
+shipped: "2026-08-19"
+order: 4
+ogTitle: Congressional Trade Tracker
+---
+
+## The problem
+
+STOCK Act filings are public, but they are not usable. The Senate posts searchable forms. The House posts ZIP indexes and PDFs. Third-party S3 dumps go 403 without warning. A journalist or a curious citizen should be able to filter by member, ticker, and size without paying for a terminal, and without being told what to think.
+
+## What I built
+
+A client-side explorer on this site. About twenty-two thousand disclosure rows, ingested at build time into static JSON, filtered in the browser, virtualized so the list stays instant. Filter state lives in the URL. A quarterly ticker leaderboard and a monthly timeline sit above the list. Every row that has a filing URL links to it.
+
+## Key technical decisions
+
+- **Chose build-time static JSON over a live API** because the runtime budget is $0 and twenty thousand rows do not need a database. The snapshot is the product.
+- **Chose three public compilations over parsing House PTR PDFs at ingest** because the official House machine-readable ZIP is a filer index, not transactions. Shipping a broken PDF parser would be worse than an honest coverage gap.
+- **Chose list virtualization over rendering the whole table** because 22k DOM nodes would fail the performance claim this lab is supposed to make.
+- **Chose compact field names and a post-load fetch over bundling the JSON** so the lab page can paint before 5MB of disclosures arrive.
+
+## What I'd change
+
+The original plan was the house-stock-watcher S3 dump. It is 403 now. I glued three feeds together instead, which means party is missing on older rows and Senate history has a hole in the early 2020s. If I were doing this as a paid data product, I would parse House PTR PDFs myself and keep a single schema. I did not, because a half-working parser is how these demos embarrass themselves.
+
+## Outcome
+
+Shipped 19 Aug 2026 with 22,492 rows covering 2012 through August 2026, with the coverage caveats listed on the lab page. No editorial overlay. The proof is that the list scrolls.

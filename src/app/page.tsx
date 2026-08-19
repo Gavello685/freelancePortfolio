@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CredibilityStrip } from "@/components/CredibilityStrip";
+import { HealthCheck } from "@/components/health/HealthCheck";
+import { EmailLink } from "@/components/EmailLink";
+import { Monogram } from "@/components/Monogram";
+import { ShipLog } from "@/components/ShipLog";
+import { WorkCard } from "@/components/WorkCard";
+import { about, mailtoSubjects, services, site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+import { getFeaturedWork } from "@/lib/mdx";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Home",
+  description: `${site.headline} Complete products, built solo. Federal cloud infrastructure by day.`,
+  path: "/",
+});
+
+export default function HomePage() {
+  const featured = getFeaturedWork();
+  return (
+    <main id="main">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] lg:items-end lg:py-24">
+        <div>
+          <p className="font-mono text-sm tracking-wide text-signal uppercase">
+            {site.name}
+          </p>
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.05]">
+            {site.headline}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted">
+            You get one person who owns the whole build. The standard is the one
+            I am already held to.
+          </p>
+          <div className="mt-8">
+            <EmailLink
+              subject={mailtoSubjects.hero}
+              className="inline-flex min-h-11 items-center rounded-[10px] bg-signal px-5 font-medium text-paper no-underline hover:bg-signal/90 hover:no-underline"
+            >
+              Email me
+            </EmailLink>
+          </div>
+        </div>
+        <div className="rounded-[10px] border border-ink/10 bg-surface p-6">
+          <p className="font-mono text-xs tracking-wide text-ochre uppercase">
+            Live on this site
+          </p>
+          <h2 className="mt-2 font-display text-xl font-semibold">
+            Site Health Check
+          </h2>
+          <p className="mt-2 text-base text-muted">
+            Type a business URL. Get a report card in plain English: what to fix
+            now, what is worth fixing, and what is fine.
+          </p>
+          <div className="mt-5">
+            <HealthCheck compact />
+          </div>
+        </div>
+      </section>
+
+      <CredibilityStrip />
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-display text-[22px] font-semibold">
+            Featured work
+          </h2>
+          <Link href="/work" className="text-sm text-signal">
+            All case studies
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {featured.map((item) => (
+            <WorkCard key={item.slug} item={item} />
+          ))}
+        </ul>
+      </section>
+
+      <ShipLog />
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="font-display text-[22px] font-semibold">Services</h2>
+        <p className="mt-4 max-w-2xl text-lg">{services.specialty.body}</p>
+        <p className="mt-4 font-mono text-sm text-ochre">
+          Projects start at ${services.startingPrice}.
+        </p>
+        <Link href="/services" className="mt-6 inline-block text-signal">
+          What I take on, and how I work
+        </Link>
+      </section>
+
+      <section className="border-y border-ink/10 bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-20 sm:flex-row sm:items-center sm:px-6">
+          <Monogram size="lg" />
+          <div>
+            <h2 className="font-display text-[22px] font-semibold">About</h2>
+            <p className="mt-4 max-w-xl">{about.home}</p>
+            <Link href="/about" className="mt-4 inline-block text-signal">
+              Full background
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="font-display text-[22px] font-semibold">Contact</h2>
+        <p className="mt-3 max-w-xl text-muted">
+          One email. Tell me what you need built, or send a URL. I read
+          everything that lands here.
+        </p>
+        <p className="mt-8 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
+          <EmailLink
+            subject={mailtoSubjects.hero}
+            revealAddress
+            className="text-signal no-underline hover:underline"
+          />
+        </p>
+        <div className="mt-6 flex gap-6 text-sm">
+          <a href={site.github} className="text-ink hover:text-signal">
+            GitHub
+          </a>
+          <a href={site.linkedin} className="text-ink hover:text-signal">
+            LinkedIn
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+}
