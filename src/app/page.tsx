@@ -3,8 +3,11 @@ import Link from "next/link";
 import { CredibilityStrip } from "@/components/CredibilityStrip";
 import { EmailLink } from "@/components/EmailLink";
 import { Monogram } from "@/components/Monogram";
+import { ShipLog } from "@/components/ShipLog";
+import { WorkCard } from "@/components/WorkCard";
 import { about, mailtoSubjects, services, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { getFeaturedWork } from "@/lib/mdx";
 
 export const metadata: Metadata = pageMetadata({
   title: "Home",
@@ -12,42 +15,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-const featured = [
-  {
-    title: "The Spider's Web",
-    summary: "TTRPG relationship maps for dungeon masters who have lost the plot.",
-    stack: ["TypeScript", "React", "Stripe"],
-    live: site.spidersWeb,
-    source: null as string | null,
-    href: "/work/the-spiders-web",
-  },
-  {
-    title: "Site Health Check",
-    summary: "A plain-English report card on speed, mobile, SEO, and accessibility.",
-    stack: ["Next.js", "PageSpeed Insights"],
-    live: "/labs/health",
-    source: site.githubRepo,
-    href: "/work/site-health-check",
-  },
-  {
-    title: "Scope Builder",
-    summary: "Assemble a statement of work and export a clean PDF.",
-    stack: ["React", "PDF"],
-    live: "/labs/scope",
-    source: site.githubRepo,
-    href: "/work/scope-builder",
-  },
-  {
-    title: "Congressional Trade Tracker",
-    summary: "Explore STOCK Act disclosures. Neutral, sourced, filterable.",
-    stack: ["TypeScript", "Build-time data"],
-    live: "/labs/trades",
-    source: site.githubRepo,
-    href: "/work/congressional-trade-tracker",
-  },
-];
-
 export default function HomePage() {
+  const featured = getFeaturedWork();
   return (
     <main id="main">
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] lg:items-end lg:py-24">
@@ -105,58 +74,12 @@ export default function HomePage() {
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {featured.map((item) => (
-            <li
-              key={item.title}
-              className="flex flex-col rounded-[10px] border border-ink/10 bg-surface p-6"
-            >
-              <h3 className="font-display text-lg font-semibold">
-                <a href={item.href} className="hover:text-signal">
-                  {item.title}
-                </a>
-              </h3>
-              <p className="mt-2 flex-1 text-base text-muted">{item.summary}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {item.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-full bg-paper px-2.5 py-1 font-mono text-xs text-muted"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 flex gap-4 text-sm">
-                <a href={item.live} className="text-signal">
-                  Live
-                </a>
-                {item.source ? (
-                  <a href={item.source} className="text-signal">
-                    Source
-                  </a>
-                ) : (
-                  <span className="text-muted">
-                    Source: TODO(hayden)
-                  </span>
-                )}
-              </p>
-            </li>
+            <WorkCard key={item.slug} item={item} />
           ))}
         </ul>
       </section>
 
-      <section className="border-y border-ink/10 bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="font-display text-[22px] font-semibold">Ship log</h2>
-          <p className="mt-2 max-w-xl text-base text-muted">
-            Dated proof of things actually shipped, generated from the same
-            case-study files as the work pages. Empty dates stay off this list
-            on purpose.
-          </p>
-          <p className="mt-6 font-mono text-sm text-ochre">
-            Log fills in as case studies land. No invented dates.
-          </p>
-        </div>
-      </section>
+      <ShipLog />
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <h2 className="font-display text-[22px] font-semibold">Services</h2>

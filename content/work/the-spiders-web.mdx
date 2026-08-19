@@ -1,0 +1,45 @@
+---
+title: The Spider's Web
+slug: the-spiders-web
+summary: A browser-based relationship mapper for TTRPG campaigns, free to start, Pro at ten dollars a month.
+stack:
+  - TypeScript
+  - React
+  - Stripe
+  - local-first
+liveUrl: https://thespidersweb.app
+sourceUrl: TODO(hayden)
+featured: true
+shipped: null
+order: 1
+ogTitle: The Spider's Web
+---
+
+## The problem
+
+Dungeon masters do not lose campaigns because they cannot write. They lose them because the social graph of the table (who owes whom, who is lying, which faction will burn if that NPC dies) lives in a pile of notes that do not talk to each other. Existing tools are either a general whiteboard, a wiki that never gets updated at the table, or a virtual tabletops that treats NPCs as tokens, not as relationships.
+
+A DM who already worldbuilds in Obsidian is even more stuck: the links are in the vault, the picture of the campaign is still in their head.
+
+## What I built
+
+The Spider's Web is a live product at [thespidersweb.app](https://thespidersweb.app). You drop in NPCs, player characters, factions, locations, and ideas, then draw typed relationships between them. A force-directed layout untangles the graph. The whole relationship map is free, runs in the browser, and does not require an account. Pro ($10/month, or $99/year) adds portraits, character sheets, a session journal, quest tracking, and PDF export.
+
+Obsidian vaults import in one click. Notes become nodes. `[[links]]` become relationships.
+
+## Key technical decisions
+
+- **Chose local-first storage over accounts-on-day-one** because a DM will not create a login to try a mapper. The cost is real: campaigns live in the browser until the user exports, and cloud sync had to wait for Pro.
+- **Chose a system-agnostic node model over D&D-specific sheets in the free tier** because the people who need this are running every system, not one. Character sheets exist in Pro, on any node, without forcing a ruleset on the free map.
+- **Chose a free core product plus a paid prep layer over a single paid SKU** because the map has to be useful without a card, or nobody will evangelize it at a table. Pro exists for faces, secrets, and session tools, not for unlocking the graph.
+- **Chose Stripe (and Gumroad as a second rail) over building billing** because billing is not the product. The product is the web you can read at a glance.
+
+## What I'd change
+
+I shipped local-only storage without putting backup in the first-run path. Export to JSON exists. A DM who clears site data still loses a campaign they thought was "saved." The FAQ tells the truth; the first session should have too. If I were doing it again, an obvious export prompt (and an optional, boring cloud backup even on the free tier) would ship before portraits.
+
+## Outcome
+
+The product is live, used, and billed. Free tier plus Pro at $10/month. Built, launched, priced, and operated without a team.
+
+TODO(hayden): users, paying subscribers, launch date, and anything you would quote. Nothing else on this page invents a number.

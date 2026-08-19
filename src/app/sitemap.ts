@@ -1,20 +1,25 @@
 import type { MetadataRoute } from "next";
+import { getAllWork } from "@/lib/mdx";
 import { getSiteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
-  const paths = [
+  const staticPaths = [
     "/",
     "/about",
     "/resume",
     "/services",
     "/work",
     "/labs",
+    "/labs/health",
+    "/labs/scope",
+    "/labs/trades",
   ];
-  return paths.map((path) => ({
+  const work = getAllWork().map((item) => `/work/${item.slug}`);
+  return [...staticPaths, ...work].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "/" ? 1 : 0.7,
+    priority: path === "/" ? 1 : path.startsWith("/labs") ? 0.8 : 0.7,
   }));
 }
