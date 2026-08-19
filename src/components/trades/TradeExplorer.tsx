@@ -30,17 +30,27 @@ export function TradeExplorer() {
 
   useEffect(() => {
     setFilters(parseFilters(window.location.search));
-    fetch("/data/trades.json")
-      .then(async (res) => {
-        if (!res.ok) throw new Error(String(res.status));
-        return (await res.json()) as CompactTrade[];
-      })
-      .then((data) => setRows(data))
-      .catch(() =>
+    const worker = new Worker(
+      new URL("../../lib/trades/parse.worker.ts", import.meta.url),
+      { type: "module" },
+    );
+    worker.onmessage = (event: MessageEvent<{ ok: boolean; rows?: CompactTrade[] }>) => {
+      if (event.data.ok && event.data.rows) setRows(event.data.rows);
+      else {
         setLoadError(
           "The disclosure file did not load. Refresh, or check that public/data/trades.json is present.",
-        ),
+        );
+      }
+      worker.terminate();
+    };
+    worker.onerror = () => {
+      setLoadError(
+        "The disclosure file did not load. Refresh, or check that public/data/trades.json is present.",
       );
+      worker.terminate();
+    };
+    worker.postMessage("start");
+    return () => worker.terminate();
   }, []);
 
   function apply(next: TradeFilters) {
@@ -79,7 +89,11 @@ export function TradeExplorer() {
   }
 
   if (!rows) {
-    return <p className="text-muted">Loading disclosures…</p>;
+    return (
+      <p className="text-muted" aria-live="polite">
+        Loading disclosures…
+      </p>
+    );
   }
 
   return (

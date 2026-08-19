@@ -54,12 +54,7 @@ function JsonLd() {
   );
 }
 
-export default async function HealthLabPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ url?: string }>;
-}) {
-  const { url } = await searchParams;
+export default function HealthLabPage() {
   return (
     <main id="main" className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
       <JsonLd />
@@ -73,7 +68,7 @@ export default async function HealthLabPage({
         three seconds of patience.
       </p>
       <div className="mt-10 rounded-[10px] border border-ink/10 bg-surface p-6">
-        <HealthCheck initialUrl={url ?? ""} />
+        <HealthCheck />
       </div>
       <p className="mt-8 text-sm text-muted">
         Powered by the Google PageSpeed Insights API. Results are cached by

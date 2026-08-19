@@ -90,9 +90,15 @@ export default async function CaseStudyPage({
       </h1>
       <p className="mt-4 text-lg text-muted">{source.summary}</p>
       <p className="mt-6 flex flex-wrap gap-4 text-sm">
-        <a href={source.liveUrl} className="text-signal">
-          Live demo
-        </a>
+        {source.liveUrl.startsWith("/") ? (
+          <Link href={source.liveUrl} className="text-signal">
+            Live demo
+          </Link>
+        ) : (
+          <a href={source.liveUrl} className="text-signal">
+            Live demo
+          </a>
+        )}
         {sourceIsUrl ? (
           <a href={source.sourceUrl} className="text-signal">
             Source

@@ -46,7 +46,9 @@ export function HealthCheck({ compact = false, initialUrl = "" }: HealthCheckPro
   }
 
   useEffect(() => {
-    if (compact || !initialUrl) return;
+    if (compact) return;
+    const shared = new URLSearchParams(window.location.search).get("url") || initialUrl;
+    if (!shared) return;
     let cancelled = false;
     async function load() {
       setBusy(true);
@@ -56,7 +58,7 @@ export function HealthCheck({ compact = false, initialUrl = "" }: HealthCheckPro
         const res = await fetch("/api/health", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: initialUrl }),
+          body: JSON.stringify({ url: shared }),
         });
         const data = (await res.json()) as HealthResponse;
         if (cancelled) return;

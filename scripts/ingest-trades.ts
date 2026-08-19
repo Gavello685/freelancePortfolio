@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 type CompactTrade = {
   i: string;
@@ -274,6 +275,7 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(META_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(unique));
+  fs.writeFileSync(`${OUT_PATH}.gz`, zlib.gzipSync(JSON.stringify(unique), { level: 9 }));
   const meta = {
     generatedAt: new Date().toISOString(),
     rowCount: unique.length,

@@ -147,6 +147,8 @@ Weekly refresh: `vercel.json` cron hits `/api/revalidate/trades`, which re-runs 
 
 **Fallback, decided in this doc so Phase 3 does not stall:** if both watcher datasets are unreachable or too dirty to normalize, swap Lab 3 for a **Federal Register recent-rules explorer** (build-time fetch of the Federal Register API, also public, also $0, comparable filtering and virtualization). Tell Hayden in the PR. Do not invent a third idea mid-build.
 
+**What actually shipped:** the house-stock-watcher S3 JSON is HTTP 403 (August 2026). Lab 3 ships as a Congressional Trade Tracker using three public compilations (kadoa monitor for recent House+Senate, capitol-gains for historical House PTRs, senate-stock-watcher for historical Senate). Coverage gaps are documented on the lab page. Federal Register fallback was not needed.
+
 Presentation rules, enforced in copy and UI:
 
 - Neutral. No "insider trading" language, no implied wrongdoing.

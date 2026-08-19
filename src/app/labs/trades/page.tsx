@@ -42,10 +42,7 @@ export default function TradesLabPage() {
         {meta.rowCount.toLocaleString()} rows · {meta.dateMin} to {meta.dateMax}{" "}
         · snapshot {meta.generatedAt.slice(0, 10)}
       </p>
-      <div className="mt-10">
-        <TradeExplorer />
-      </div>
-      <section className="prose-site mt-16">
+      <section className="prose-site mt-10">
         <h2>Methodology</h2>
         <p>
           Members of Congress must disclose certain securities transactions
@@ -79,6 +76,9 @@ export default function TradesLabPage() {
           with <code>npm run ingest:trades</code> and a new deploy.
         </p>
       </section>
+      <div className="mt-10 min-h-[1200px]">
+        <TradeExplorer />
+      </div>
     </main>
   );
 }
