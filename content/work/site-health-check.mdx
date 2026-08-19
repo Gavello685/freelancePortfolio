@@ -1,0 +1,38 @@
+---
+title: Site Health Check
+slug: site-health-check
+summary: A plain-English report card on a business site's speed, mobile usability, SEO, and accessibility.
+stack:
+  - Next.js
+  - PageSpeed Insights
+  - TypeScript
+liveUrl: /labs/health
+sourceUrl: https://github.com/Gavello685/freelancePortfolio
+featured: true
+shipped: "2026-08-19"
+order: 2
+ogTitle: Site Health Check
+---
+
+## The problem
+
+A shop owner knows their site "feels slow" the way they know a leaky roof feels damp. They do not know whether the leak is images, a plugin, a missing title tag, or a button you cannot tap with a thumb. Raw Lighthouse dumps do not help them. They need consequences: people leave, people cannot tap, Google has nothing to show.
+
+## What I built
+
+A tool on this site. You type a URL, wait while Google loads the page on a simulated phone, and get findings grouped into Fix now / Worth fixing / Fine. Each line is written for a business owner, not an engineer. At the bottom, one email CTA prefills the domain and the score.
+
+## Key technical decisions
+
+- **Chose a server-side Route Handler over calling PageSpeed from the browser** because the API key cannot sit in the network tab. The browser talks only to this site.
+- **Chose a 24-hour cache keyed by domain over a fresh run every time** because a small-business homepage does not change hourly, and the free quota is the whole budget.
+- **Chose an in-memory IP rate limit over Redis** because Redis is a bill, and the job is "stop one person from burning the quota," not distributed consensus.
+- **Chose business-language buckets over a Lighthouse JSON dump** because the conversion moment is "your site takes 6 seconds on a phone," not "LCP is 6200ms."
+
+## What I'd change
+
+The rate limiter is per serverless instance. A determined visitor can still spread requests across isolates and spend quota. I would rather have a shared counter. I did not add a paid store to get one. If this tool starts to get real traffic, that is the first thing I would revisit, still without putting a database under the rest of the site.
+
+## Outcome
+
+Shipped 19 Aug 2026 as a live lab on this site, with specific error copy for bad URLs, bot walls, quota, and a missing API key. No user-count metric to report: the proof is that you can run it.

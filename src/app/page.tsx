@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CredibilityStrip } from "@/components/CredibilityStrip";
+import { HealthCheck } from "@/components/health/HealthCheck";
 import { EmailLink } from "@/components/EmailLink";
 import { Monogram } from "@/components/Monogram";
 import { ShipLog } from "@/components/ShipLog";
@@ -49,15 +50,11 @@ export default function HomePage() {
           </h2>
           <p className="mt-2 text-base text-muted">
             Type a business URL. Get a report card in plain English: what to fix
-            now, what is worth fixing, and what is fine. Then email me the
-            report if you want it handled.
+            now, what is worth fixing, and what is fine.
           </p>
-          <Link
-            href="/labs/health"
-            className="mt-5 inline-flex min-h-11 items-center rounded-[10px] border border-ink/15 px-4 font-medium hover:border-signal hover:text-signal"
-          >
-            Run the check
-          </Link>
+          <div className="mt-5">
+            <HealthCheck compact />
+          </div>
         </div>
       </section>
 
